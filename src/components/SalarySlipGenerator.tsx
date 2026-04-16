@@ -24,6 +24,7 @@ interface FormData {
   otherDeduction: number;
   pf: number;
   loan: number;
+  professionalTaxPeriod: "regular" | "february";
   designation: string;
   department: string;
   fromDate: string;
@@ -72,6 +73,7 @@ const SalarySlipGenerator = () => {
     otherDeduction: 0,
     pf: 0,
     loan: 0,
+    professionalTaxPeriod: "regular",
     designation: "",
     department: "",
     fromDate: "",
@@ -201,7 +203,7 @@ const SalarySlipGenerator = () => {
     } else if (grossEarnings <= 10000) {
       pt = 175;
     } else {
-      pt = 200;
+      pt = formData.professionalTaxPeriod === "february" ? 300 : 200;
     }
     
     // Other deductions
@@ -469,6 +471,32 @@ const SalarySlipGenerator = () => {
                       value={formData.loan}
                       onChange={(e) => handleChange("loan", parseFloat(e.target.value) || 0)}
                     />
+                  </div>
+                  <div className="col-span-2">
+                    <Label>Professional Tax Period</Label>
+                    <div className="flex gap-4 mt-2">
+                      <Button
+                        type="button"
+                        variant={formData.professionalTaxPeriod === "regular" ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => handleChange("professionalTaxPeriod", "regular")}
+                      >
+                        Regular Month ₹200
+                      </Button>
+                      <Button
+                        type="button"
+                        variant={formData.professionalTaxPeriod === "february" ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => handleChange("professionalTaxPeriod", "february")}
+                      >
+                        February ₹300
+                      </Button>
+                    </div>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      {formData.professionalTaxPeriod === "february"
+                        ? "February professional tax deduction is ₹300"
+                        : "Default professional tax deduction is ₹200"}
+                    </p>
                   </div>
                   <div className="col-span-2">
                     <Label>PF Deduction Control</Label>
